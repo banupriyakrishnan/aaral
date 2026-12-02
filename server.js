@@ -11,7 +11,7 @@ const compression = require('compression');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const DATA_DIR = path.join(__dirname, 'data');
+const DATA_DIR = '/tpm/data';
 const LEADS_FILE = path.join(DATA_DIR, 'enquiries.jsonl');
 const NEEDS = ['Buy a new phone', 'Repair', 'Accessories', 'Exchange offer'];
 
