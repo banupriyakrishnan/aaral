@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body { @apply font-sans text-slate-200 bg-brand-950 antialiased; }
+  /* Room for the mobile sticky bar so it never covers content */
+  @media (max-width: 767px) {
+    body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+  }
+  [id] { scroll-margin-top: 72px; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-xl font-semibold text-base transition duration-200 focus:outline-none focus-visible:ring-4 active:scale-[.98]; }
+  .btn-call { @apply btn bg-accent-400 text-black hover:bg-accent-500 shadow-lg shadow-lime-500/30 focus-visible:ring-lime-300; }
+  .btn-wa { @apply btn bg-wa-500 text-white hover:bg-wa-600 shadow-lg shadow-green-600/30 focus-visible:ring-green-300; }
+  .btn-outline { @apply btn border-2 border-accent-400 text-accent-400 hover:bg-accent-400 hover:text-black focus-visible:ring-accent-400/40; }
+  .section { @apply py-14 md:py-20; }
+  .container-x { @apply max-w-6xl mx-auto px-4 sm:px-6; }
+  .eyebrow { @apply inline-block text-xs font-bold tracking-widest uppercase text-accent-400 bg-accent-400/10 ring-1 ring-accent-400/25 px-3 py-1 rounded-full; }
+  .h2 { @apply text-2xl md:text-4xl font-extrabold text-white mt-3; }
+  .field { @apply w-full min-h-[48px] rounded-xl border border-white/15 bg-black px-4 text-base text-white placeholder:text-slate-500 focus:border-accent-400 focus:ring-4 focus:ring-accent-400/20 outline-none transition; }
+  .field-error { @apply border-red-500 ring-4 ring-red-500/20; }
+}
